@@ -1,0 +1,14 @@
+server:
+  port: 8081
+jwt:
+  secret: change_this_secret
+  expiration: 86400
+spring:
+  datasource:
+    url: jdbc:mysql://mysql:3306/mix_social?useSSL=false&characterEncoding=utf8
+    username: root
+    password: xqy5207788
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false

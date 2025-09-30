@@ -1,0 +1,11 @@
+spring:
+  profiles:
+    active: dev   # 默认本机调试用 dev，可以改成 docker
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8084
+  address: 0.0.0.0

@@ -1,0 +1,36 @@
+
+-- 初始化数据库
+CREATE DATABASE IF NOT EXISTS authdb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS userdb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS messagedb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'docker'@'%' IDENTIFIED BY 'example';
+
+GRANT ALL PRIVILEGES ON authdb.* TO 'docker'@'%';
+GRANT ALL PRIVILEGES ON userdb.* TO 'docker'@'%';
+GRANT ALL PRIVILEGES ON messagedb.* TO 'docker'@'%';
+
+FLUSH PRIVILEGES;
+
+-- 初始化用户表
+USE userdb;
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 初始化消息表
+USE messagedb;
+CREATE TABLE IF NOT EXISTS messages (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    message_uuid VARCHAR(64) NOT NULL UNIQUE,
+    sender_id BIGINT NOT NULL,
+    receiver_id BIGINT NOT NULL,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+

@@ -1,0 +1,51 @@
+
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/messagedb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: docker
+    password: example
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      validation-timeout: 3000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: true
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.MySQL8Dialect
+
+  kafka:
+    enabled: true
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: kafka-consumer-group
+      topic: kafka-topic
+      enable-auto-commit: false        # 建议手动提交 offset，保证幂等性
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      group-id: kafka-producer-group
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: rocket-producer-group
+  consumer:
+    group: rocket-consumer-group
+    topic: demo-topic
+
+app:
+  kafka:
+    main-topic: kafka-topic           # 业务主 topic
+    dlt-suffix: .DLT                  # 死信队列 topic 后缀
+    retry:
+      interval: 1000                  # 重试间隔 (ms)
+      max-attempts: 3                 # 最大重试次数

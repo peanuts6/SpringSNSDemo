@@ -1,0 +1,41 @@
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      validation-timeout: 3000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: true
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.MySQL8Dialect
+
+
+  kafka:
+    enabled: true
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    consumer:
+      group-id: kafka-consumer-group
+      #auto-offset-reset: earliest
+      #key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      #value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer #负责对象和 JSON 的互转
+      #properties:
+      #  spring.json.trusted.packages: "*" #表示信任所有包下的对象
+    producer:
+      group-id: kafka-producer-group
+      ##value-serializer: org.springframework.kafka.support.serializer.JsonSerializer #负责对象和 JSON 的互转
+
+rocketmq:
+  name-server: ${KAFKA_BOOTSTRAP_SERVERS}
+  producer:
+    group: rocket-producer-group
